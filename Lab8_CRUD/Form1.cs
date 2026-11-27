@@ -4,6 +4,7 @@ using System.Data.SqlClient;
 using System.IO;
 using System.Text;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace Lab8_CRUD
 {
@@ -441,6 +442,28 @@ namespace Lab8_CRUD
                 }
             }
             catch { }
+        }
+
+        private void btnSearch_Click(object sender, EventArgs e)
+        {
+            // Замени textBox1 на реальное Name поля ввода рядом с кнопкой «Найти»
+            string query = textBox1.Text.Trim();
+
+            if (dataGridViewStudents.DataSource is System.Data.DataTable dt)
+            {
+                if (string.IsNullOrEmpty(query))
+                {
+                    dt.DefaultView.RowFilter = string.Empty;
+                    labelStatus.Text = "Показаны все записи";
+                }
+                else
+                {
+                    string safeQuery = query.Replace("'", "''");
+                    dt.DefaultView.RowFilter = $"FullName LIKE '%{safeQuery}%'";
+                    labelStatus.Text = $"Найдено: {dt.DefaultView.Count}";
+                }
+            }
+
         }
     }
 }
